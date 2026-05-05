@@ -2,25 +2,27 @@ REQUIREMENTS
 ------------
 - PHP 8.2 with php8.2-dev
 - ionCube Loader v13.0.1 for PHP 8.2 (ARM64)
-  Download: https://downloads.ioncube.com/loader_downloads/ioncube_loaders_lin_arm64.tar.gz
 - build-essential, autoconf, php8.2-dev
 
 INSTALLATION
 ------------
 
 1. Build the extension:
-
+```
    cd /home/ciki/FINAL/source
    phpize8.2
    ./configure --enable-ARM_decoder --with-php-config=/usr/bin/php-config8.2
    make -j$(nproc)
 
    # Output: modules/ARM_decoder.so
+```
 
 2. Ensure ionCube Loader is installed:
 
-   zend_extension = ioncube_loader_lin_8.2.so
-   # Add to /etc/php/8.2/cli/conf.d/ or load via -d flag
+   ```zend_extension = ioncube_loader_lin_8.2.so```
+
+   
+   Add to /etc/php/8.2/cli/conf.d/ or load via -d flag
 
 USAGE
 -----
@@ -66,7 +68,7 @@ grep -rl --include="*.php" "if(extension_loaded('ionCube Loader'))" /var/www/htm
 
 OUTPUT
 ------
-
+```
 arm_decoder_output/
   opcodes/*.txt         - Raw per-function dumps (kept for reference)
   combined/*.txt        - Combined class files (one file per class)
@@ -89,3 +91,4 @@ Combined file format:
 The [LITERALS] section contains ALL decrypted strings used by the
 function, including class names, function names, SQL queries, API
 URLs, configuration keys, error messages, and more.
+```
