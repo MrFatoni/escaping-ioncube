@@ -1,0 +1,9 @@
+-include arm_decoder.dep
+arm_decoder.lo: /home/ciki/FINAL/source/arm_decoder.c
+	$(LIBTOOL) --tag=CC --mode=compile $(CC) -I. -I/home/ciki/FINAL/source $(COMMON_FLAGS) $(CFLAGS_CLEAN) $(EXTRA_CFLAGS)   -DZEND_COMPILE_DL_EXT=1 -c /home/ciki/FINAL/source/arm_decoder.c -o arm_decoder.lo  -MMD -MF arm_decoder.dep -MT arm_decoder.lo
+$(phplibdir)/ARM_decoder.la: ./ARM_decoder.la
+	$(LIBTOOL) --tag=CC --mode=install cp ./ARM_decoder.la $(phplibdir)
+
+./ARM_decoder.la: $(shared_objects_ARM_decoder) $(ARM_DECODER_SHARED_DEPENDENCIES)
+	$(LIBTOOL) --tag=CC --mode=link $(CC) -shared $(COMMON_FLAGS) $(CFLAGS_CLEAN) $(EXTRA_CFLAGS) $(LDFLAGS)  -o $@ -export-dynamic -avoid-version -prefer-pic -module -rpath $(phplibdir) $(EXTRA_LDFLAGS) $(shared_objects_ARM_decoder) $(ARM_DECODER_SHARED_LIBADD)
+

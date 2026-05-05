@@ -1,0 +1,8 @@
+#! /bin/sh
+#
+# Created by configure
+
+'./configure' \
+'--enable-ARM_decoder' \
+'--with-php-config=/usr/bin/php-config8.2' \
+"$@"
